@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: magical-noether-6bc99df9ad-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-2-backstractelb-c71aad-coll-fc872c4c981c4c689cbe464064570518/ # e.g. /infallible-naveen-... magical-noether-6bc99df9ad/
+  scaleTargetRef:
+    name: magical-noether-6bc99df9ad-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: magical-noether-6bc99df9ad-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

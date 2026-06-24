@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: magical-noether-6bc99df9ad-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: magical-noether-6bc99df9ad
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP
